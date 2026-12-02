@@ -1,0 +1,309 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | MoviePlanet</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Movie<span>Planet</span></h2>
+            </div>
+
+            <nav>
+                <a href="#resumen" class="sidebar-link active" data-view="resumen">
+                    <span>⌂</span> Resumen
+                </a>
+
+                <a href="#catalogo" class="sidebar-link" data-view="catalogo">
+                    <span>▣</span> Catálogo
+                </a>
+            </nav>
+
+            <button id="logoutButton" class="logout-button">
+                Cerrar sesión
+            </button>
+        </aside>
+
+        <main class="dashboard-content">
+
+            <header class="dashboard-header">
+                <div>
+                    <h1 id="pageTitle">Resumen</h1>
+                    <p id="pageSubtitle">Consulta el estado general de tu colección.</p>
+                </div>
+
+                <div class="user-info">
+                    <span id="userEmail"></span>
+                </div>
+            </header>
+
+            <!-- VISTA 1: RESUMEN -->
+            <div id="viewResumen" class="dashboard-view">
+
+                <section class="welcome-section">
+                    <h2>Tu colección en MoviePlanet</h2>
+                    <p>Administra tus títulos registrados o abre el catálogo completo para buscar, editar y agregar películas.</p>
+                </section>
+
+                <section class="row g-4 mb-4">
+
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <p>Películas registradas</p>
+                            <h2 id="totalMovies" class="tabular-nums">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <p>Rating promedio</p>
+                            <h2 id="averageRating" class="tabular-nums">—</h2>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <p>Estado de sesión</p>
+                            <h2>Activa</h2>
+                        </div>
+                    </div>
+
+                </section>
+
+                <section class="movies-section">
+                    <div class="section-header section-header-actions">
+                        <div>
+                            <h2>Agregadas recientemente</h2>
+                            <p>Últimos títulos de tu catálogo.</p>
+                        </div>
+
+                        <div class="action-group">
+                            <button type="button" id="goToCatalogBtn" class="btn-ghost-sm">
+                                Ver catálogo completo →
+                            </button>
+                            <button type="button" class="btn-accent-sm js-open-create-movie">
+                                + Nueva película
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table movies-table">
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Género</th>
+                                    <th>Año</th>
+                                    <th>Duración</th>
+                                    <th>Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentMoviesTableBody">
+                                <tr>
+                                    <td colspan="5" class="text-center" style="color: var(--text-secondary);">
+                                        Cargando películas...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- VISTA 2: CATÁLOGO COMPLETO -->
+            <div id="viewCatalogo" class="dashboard-view d-none">
+
+                <section class="movies-section">
+
+                    <div class="section-header section-header-actions">
+                        <div>
+                            <h2>Listado completo de películas</h2>
+                            <p id="catalogCountLabel">Mostrando 0 películas</p>
+                        </div>
+
+                        <button type="button" class="btn-accent-sm js-open-create-movie">
+                            + Nueva película
+                        </button>
+                    </div>
+
+                    <div class="catalog-toolbar">
+                        <input type="search"
+                               id="catalogSearchInput"
+                               class="form-control catalog-search"
+                               placeholder="Buscar por título o descripción...">
+
+                        <select id="catalogGenreFilter" class="form-select catalog-select">
+                            <option value="">Todos los géneros</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table movies-table">
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Género</th>
+                                    <th>Año</th>
+                                    <th>Duración</th>
+                                    <th>Rating</th>
+                                    <th class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="moviesTableBody">
+                                <tr>
+                                    <td colspan="6" class="text-center" style="color: var(--text-secondary);">
+                                        Cargando películas...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="moviesMessage"></div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- MODAL CREAR / EDITAR PELÍCULA -->
+    <div id="movieModalBackdrop" class="mp-modal-backdrop" aria-hidden="true">
+        <div class="mp-modal" role="dialog" aria-modal="true" aria-labelledby="movieModalTitle">
+            <div class="mp-modal-header">
+                <h3 id="movieModalTitle">Nueva película</h3>
+                <button type="button" id="closeMovieModal" class="mp-modal-close" aria-label="Cerrar">
+                    &times;
+                </button>
+            </div>
+
+            <form id="movieForm">
+                <div class="mp-modal-body">
+                    <input type="hidden" id="movieId">
+
+                    <div class="mb-3">
+                        <label for="movieTitulo" class="form-label">Título</label>
+                        <input type="text"
+                               class="form-control"
+                               id="movieTitulo"
+                               placeholder="Ej. Interestelar"
+                               required>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label for="movieGenero" class="form-label">Género</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="movieGenero"
+                                   placeholder="Ej. Ciencia ficción"
+                                   required>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="movieFechaDeSalida" class="form-label">Año de estreno</label>
+                            <input type="number"
+                                   class="form-control tabular-nums"
+                                   id="movieFechaDeSalida"
+                                   min="1888"
+                                   max="2100"
+                                   placeholder="2014"
+                                   required>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label for="movieDuracion" class="form-label">Duración (min)</label>
+                            <input type="number"
+                                   class="form-control tabular-nums"
+                                   id="movieDuracion"
+                                   min="1"
+                                   max="999"
+                                   placeholder="169"
+                                   required>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label for="movieRating" class="form-label">Rating</label>
+                            <input type="number"
+                                   step="0.1"
+                                   min="0"
+                                   max="10"
+                                   class="form-control tabular-nums"
+                                   id="movieRating"
+                                   placeholder="8.7"
+                                   required>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="movieDescripcion" class="form-label">Descripción</label>
+                        <textarea class="form-control"
+                                  id="movieDescripcion"
+                                  rows="3"
+                                  placeholder="Sinopsis breve de la película..."></textarea>
+                    </div>
+
+                    <div id="movieFormMessage" class="mt-2"></div>
+                </div>
+
+                <div class="mp-modal-footer">
+                    <button type="button" id="cancelMovieModal" class="btn-ghost-sm">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="saveMovieButton" class="btn-accent-sm">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL CONFIRMAR ELIMINACIÓN -->
+    <div id="deleteModalBackdrop" class="mp-modal-backdrop" aria-hidden="true">
+        <div class="mp-modal mp-modal--sm" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+            <div class="mp-modal-header">
+                <h3 id="deleteModalTitle">Eliminar película</h3>
+                <button type="button" id="closeDeleteModal" class="mp-modal-close" aria-label="Cerrar">
+                    &times;
+                </button>
+            </div>
+
+            <div class="mp-modal-body">
+                <p class="mb-0" style="color: var(--text-secondary); font-size: 14px;">
+                    ¿Seguro que deseas eliminar <strong id="deleteMovieTitle" style="color: var(--text-primary);"></strong>? Esta acción no se puede deshacer.
+                </p>
+                <div id="deleteModalMessage" class="mt-2"></div>
+            </div>
+
+            <div class="mp-modal-footer">
+                <button type="button" id="cancelDeleteModal" class="btn-ghost-sm">
+                    Cancelar
+                </button>
+                <button type="button" id="confirmDeleteButton" class="btn-danger-sm">
+                    Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

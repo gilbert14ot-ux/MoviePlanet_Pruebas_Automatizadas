@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Elementos de la solución/">
+    <File Path=".gitignore" />
+  </Folder>
+  <Project Path="MoviePlanet.API/MoviePlanet.API.csproj" />
+  <Project Path="MoviePlanet.Application/MoviePlanet.Application.csproj" />
+  <Project Path="MoviePlanet.Domain/MoviePlanet.Domain.csproj" />
+  <Project Path="MoviePlanet.Infrastructure/MoviePlanet.Infrastructure.csproj" Id="75723d9a-d9e2-4579-b895-9d53956b4677" />
+  <Project Path="MoviePlanet.Tests/MoviePlanet.Tests.csproj" Id="5988e685-9fc3-43c9-977c-64ea2c81f6e6" />
+</Solution>
